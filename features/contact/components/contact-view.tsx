@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { QueryEmptyState } from "@/components/cms/QueryEmptyState";
 import { QueryErrorState } from "@/components/cms/QueryErrorState";
 import { QueryLoadingState, Skeleton } from "@/components/cms/QueryLoadingState";
@@ -10,7 +11,7 @@ import { t, type Lang } from "@/features/lang/i18n";
 import { useContactQuery } from "../hooks";
 import { PhraseText } from "@/components/PhraseText";
 
-export default function ContactView({ lang }: { lang: Lang }) {
+export default function ContactView({ lang, notice }: { lang: Lang; notice?: ReactNode }) {
   const queryStates = useSiteQueryStates();
   const query = useContactQuery();
 
@@ -40,6 +41,7 @@ export default function ContactView({ lang }: { lang: Lang }) {
         <p className="max-w-3xl text-base leading-relaxed text-body md:text-lg">
           <PhraseText text={t(query.data.intro, lang)} />
         </p>
+        {notice}
       </Section>
 
       <Section surface lang={lang}>

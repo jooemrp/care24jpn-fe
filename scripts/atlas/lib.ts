@@ -914,7 +914,11 @@ export interface ArticleEntryDetail {
 
 /** Read the complete management detail because updates replace all translations. */
 export async function getArticleEntry(env: AtlasScriptEnv, slug: string): Promise<ArticleEntryDetail | null> {
-  return mgmtFetchOptional<ArticleEntryDetail>(env, `/content-types/article/entries/${encodeURIComponent(slug)}`);
+  return getEntryDetail(env, "article", slug);
+}
+
+export async function getEntryDetail(env: AtlasScriptEnv, type: string, slug: string): Promise<ArticleEntryDetail | null> {
+  return mgmtFetchOptional<ArticleEntryDetail>(env, `/content-types/${type}/entries/${encodeURIComponent(slug)}`);
 }
 
 /** Refresh seed-owned fields while preserving editor-owned SEO and translations.

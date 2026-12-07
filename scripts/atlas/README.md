@@ -56,6 +56,22 @@ request handler, a Server Component, or anything that ships to a browser.
 The app itself only ever holds `ATLAS_API_KEY` (delivery, read-only,
 published-content-only).
 
+## Site notices (holiday closures, maintenance)
+
+`seed-notice.ts` is run once to create the `site-notice` type and the 2026
+year-end notice. Run it **before** deploying code that reads the type,
+otherwise the Japanese Home and Contact pages show a diagnostic box.
+
+```sh
+node --import tsx scripts/atlas/seed-notice.ts
+```
+
+Every later notice is added in the dashboard, with no deploy: create a
+**Site notice** entry, fill title and body in Japanese, pick the first and
+last day shown (Japan time, both inclusive), switch on Home and/or Contact,
+and publish. It disappears by itself the day after the last day shown.
+English pages never show notices.
+
 ## Running it twice: what happens
 
 Nothing observable changes the second time — the page count, the slugs, the

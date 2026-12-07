@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import type { Bilingual } from "@/constants/copy";
 import type { Lang } from "@/features/lang/i18n";
 import type { HomeContent as HomeContentData } from "../types";
@@ -23,11 +24,14 @@ export function HomeContentView({
   lang,
   contactCta,
   emptyLabel,
+  notice,
 }: {
   content: HomeContentData;
   lang: Lang;
   contactCta: Bilingual;
   emptyLabel: string;
+  /** Server-rendered announcement, placed between the hero and the intro. */
+  notice?: ReactNode;
 }) {
   return (
     <>
@@ -38,6 +42,7 @@ export function HomeContentView({
           lang={lang}
         />
       </div>
+      {notice}
       <HomeAboutSection content={content.about} lang={lang} emptyLabel={emptyLabel} />
       <HomeProblemsSection content={content.problems} lang={lang} emptyLabel={emptyLabel} />
       <HomePricingSection
