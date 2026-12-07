@@ -4,9 +4,11 @@ import JsonLd, { websiteJsonLd } from "@/components/JsonLd";
 import CmsQueryBoundary from "@/components/query/CmsQueryBoundary";
 import { queryKeys } from "@/lib/query-keys";
 import { getHome } from "@/features/cms/home";
+import { getNotices } from "@/features/cms/notices";
 import { getSite } from "@/features/cms/site";
 import HomeView from "@/features/home/components/HomeView";
 import { isLang } from "@/features/lang/i18n";
+import { SiteNotices } from "@/features/notices/components/site-notices";
 import { pageMetadata } from "@/features/seo/pageMetadata";
 
 // Keep the homepage metadata contract unchanged while moving its body into
@@ -27,7 +29,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   // The strict loader resolves the exact snapshot that the hydration boundary
   // seeds into the single home query; Atlas failures remain visible as CMS
   // errors instead of being replaced with bundled content.
-  const [home, site] = await Promise.all([getHome(), getSite()]);
+  const [home, site, notices] = await Promise.all([
+    getHome(),
+    getSite(),
+    getNotices("home", lang),
+  ]);
 
   return (
     <>
@@ -36,7 +42,11 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
         queryKey={queryKeys.home}
         queryFn={() => Promise.resolve(home)}
       >
-        <HomeView lang={lang} contactCta={site.cta.contact} />
+        <HomeView
+          lang={lang}
+          contactCta={site.cta.contact}
+          notice={<SiteNotices selection={notices} className="mx-auto max-w-5xl px-6 pt-6 md:pt-8" />}
+        />
       </CmsQueryBoundary>
     </>
   );

@@ -15,13 +15,14 @@ export { HomeContentView } from "./HomeContent";
 type HomeViewProps = {
   lang: Lang;
   contactCta: Bilingual;
+  notice?: ReactNode;
 };
 
 /**
  * Query boundary for the single `/pages/home` response. All sections receive
  * the same snapshot; none of them starts an independent CMS request.
  */
-export default function HomeView({ lang, contactCta }: HomeViewProps) {
+export default function HomeView({ lang, contactCta, notice }: HomeViewProps) {
   const queryStates = useSiteQueryStates();
   const query = useHomeQuery();
 
@@ -49,6 +50,7 @@ export default function HomeView({ lang, contactCta }: HomeViewProps) {
       lang={lang}
       contactCta={contactCta}
       emptyLabel={t(queryStates.empty, lang)}
+      notice={notice}
     />
   );
 }

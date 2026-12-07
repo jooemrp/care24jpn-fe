@@ -541,6 +541,22 @@ export const CONTENT_TYPES: BlockTypeSpec[] = [
       { name: "body", label: "Body", field_type: "richtext", localizable: true, required: false, sort_order: 1 },
     ],
   },
+  // --- Time-limited announcements (holiday closures, maintenance). ---
+  {
+    slug: "site_notice",
+    name: "Site notice",
+    is_block: false,
+    orderable: true,
+    // Fields remain optional so the loader can diagnose incomplete entries.
+    fields: [
+      { name: "title", label: "Title", field_type: "text", localizable: true, required: false, sort_order: 0 },
+      { name: "body", label: "Body (shown on Japanese pages)", field_type: "textarea", localizable: true, required: false, sort_order: 1 },
+      { name: "start_date", label: "First day shown (Japan time)", field_type: "date", localizable: false, required: false, sort_order: 2 },
+      { name: "end_date", label: "Last day shown (Japan time)", field_type: "date", localizable: false, required: false, sort_order: 3 },
+      { name: "show_on_home", label: "Show on Home", field_type: "boolean", localizable: false, required: false, sort_order: 4 },
+      { name: "show_on_contact", label: "Show on Contact", field_type: "boolean", localizable: false, required: false, sort_order: 5 },
+    ],
+  },
   // --- Articles: dynamic content uses entries; only hub UI remains in Pages. ---
   {
     slug: "article",
